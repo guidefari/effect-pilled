@@ -1,0 +1,28 @@
+{
+  "name": "effect-pilled",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "type": "module",
+  "scripts": {
+    "check": "bun run format:check && bun run lint && bun run typecheck && bun run test",
+    "format": "oxfmt .",
+    "format:check": "oxfmt --check .",
+    "lint": "oxlint .",
+    "typecheck": "tsc --noEmit",
+    "test": "bun --bun run vitest run",
+    "demo:day-01": "bun run --filter @effect-pilled/day-01-fetch-retry demo"
+  },
+  "devDependencies": {
+    "@cloudflare/oxlint-config": "0.2.0",
+    "@effect/vitest": "4.2.0",
+    "@types/bun": "1.4.5",
+    "oxfmt": "0.81.0",
+    "oxlint": "1.96.0",
+    "tsrs": "7.1.0-beta.tsrs9",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  },
+  "packageManager": "bun@1.4.4"
+}

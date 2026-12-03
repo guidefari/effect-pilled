@@ -1,0 +1,16 @@
+{
+  "name": "@effect-pilled/day-01-fetch-retry",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./plain": "./src/plain.ts",
+    "./effect": "./src/effect.ts",
+    "./errors": "./src/errors.ts"
+  },
+  "scripts": {
+    "demo": "bun src/demo.ts"
+  },
+  "dependencies": {
+    "effect": "4.2.0"
+  }
+}
