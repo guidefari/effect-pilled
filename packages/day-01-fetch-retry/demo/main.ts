@@ -1,8 +1,9 @@
 import { Effect } from "effect"
 
-import { get, retryPolicy } from "./effect.ts"
-import { retryable } from "./errors.ts"
-import { getWithRetry } from "./plain.ts"
+import { get } from "../src/effect/fetch.ts"
+import { retryPolicy } from "../src/effect/retry-policy.ts"
+import { getWithRetry } from "../src/plain/fetch-with-retry.ts"
+import { retryable } from "../src/shared/errors.ts"
 
 const attempts = new Map<string, number>()
 const server = Bun.serve({

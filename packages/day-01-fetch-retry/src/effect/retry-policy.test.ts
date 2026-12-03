@@ -2,8 +2,8 @@ import { expect, it } from "@effect/vitest"
 import { Duration, Effect, Fiber, Random, Schedule } from "effect"
 import { TestClock } from "effect/testing"
 
-import { retryPolicy } from "./effect.ts"
-import { NetworkError, retryable } from "./errors.ts"
+import { NetworkError, retryable } from "../shared/errors.ts"
+import { retryPolicy } from "./retry-policy.ts"
 
 const halfwayRandom: Random.Random = {
   nextIntUnsafe: () => 0,

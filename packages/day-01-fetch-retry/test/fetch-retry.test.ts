@@ -1,10 +1,11 @@
 import { describe, expect, it } from "@effect/vitest"
 import { Effect } from "effect"
 
-import { get, retryPolicy } from "./effect.ts"
-import { HttpError, NetworkError, retryable } from "./errors.ts"
-import { startServer } from "./http-fixture.ts"
-import { getWithRetry } from "./plain.ts"
+import { get } from "../src/effect/fetch.ts"
+import { retryPolicy } from "../src/effect/retry-policy.ts"
+import { getWithRetry } from "../src/plain/fetch-with-retry.ts"
+import { HttpError, NetworkError, retryable } from "../src/shared/errors.ts"
+import { startServer } from "./support/http-server.ts"
 
 const transient = [502, 503, 504]
 const permanent = [400, 401, 404, 429, 500]

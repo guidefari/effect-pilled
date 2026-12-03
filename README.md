@@ -18,14 +18,28 @@ The demo starts a temporary loopback server, makes each implementation recover f
 
 Workspace: [`packages/day-01-fetch-retry`](packages/day-01-fetch-retry).
 
-| File                                                                               | Purpose                                                        |
-| ---------------------------------------------------------------------------------- | -------------------------------------------------------------- |
-| [`src/plain.ts`](packages/day-01-fetch-retry/src/plain.ts)                         | Native fetch with a hard-coded retry loop                      |
-| [`src/effect.ts`](packages/day-01-fetch-retry/src/effect.ts)                       | One fetch operation and a separately composable retry schedule |
-| [`src/errors.ts`](packages/day-01-fetch-retry/src/errors.ts)                       | Shared failure categories and retry decision                   |
-| [`src/demo.ts`](packages/day-01-fetch-retry/src/demo.ts)                           | Runnable comparison                                            |
-| [`src/fetch-retry.test.ts`](packages/day-01-fetch-retry/src/fetch-retry.test.ts)   | Real HTTP behavior checks                                      |
-| [`src/retry-policy.test.ts`](packages/day-01-fetch-retry/src/retry-policy.test.ts) | Schedule timing and retry-limit checks                         |
+```text
+packages/day-01-fetch-retry/
+├── src/
+│   ├── plain/
+│   │   └── fetch-with-retry.ts
+│   ├── effect/
+│   │   ├── fetch.ts
+│   │   ├── retry-policy.ts
+│   │   └── retry-policy.test.ts
+│   └── shared/
+│       └── errors.ts
+├── demo/
+│   └── main.ts
+└── test/
+    ├── fetch-retry.test.ts
+    └── support/
+        └── http-server.ts
+```
+
+Compare [`plain/fetch-with-retry.ts`](packages/day-01-fetch-retry/src/plain/fetch-with-retry.ts) with [`effect/fetch.ts`](packages/day-01-fetch-retry/src/effect/fetch.ts). The Effect schedule lives beside its implementation in [`effect/retry-policy.ts`](packages/day-01-fetch-retry/src/effect/retry-policy.ts).
+
+[`demo/main.ts`](packages/day-01-fetch-retry/demo/main.ts) runs the comparison. The shared HTTP behavior checks live in [`test/fetch-retry.test.ts`](packages/day-01-fetch-retry/test/fetch-retry.test.ts); test-only server plumbing stays out of `src`.
 
 Both examples use the same policy:
 
@@ -40,7 +54,8 @@ The plain helper's caller cannot choose a different retry count or delay. TypeSc
 
 ```ts
 import { Effect } from "effect"
-import { get, retryPolicy } from "@effect-pilled/day-01-fetch-retry/effect"
+import { get } from "@effect-pilled/day-01-fetch-retry/effect"
+import { retryPolicy } from "@effect-pilled/day-01-fetch-retry/effect/retry-policy"
 import { retryable } from "@effect-pilled/day-01-fetch-retry/errors"
 
 const response = await Effect.runPromise(
@@ -60,4 +75,5 @@ Reference decisions:
 
 - [`here_hugo` at `2de9c5e`](https://github.com/guidefari/here_hugo/tree/2de9c5e6619d5cd94783f1fbd6bd90c6cf52911b): Bun workspace scripts and colocated Effect tests. That checkout used Effect 4.1.7; these examples use the independently checked stable 4.2.0 release.
 - [Rat Stack's behavior-testing guide](https://ratstack.sh/skills/test-behaviour): test through real seams and prove timing separately. Its application and deployment scaffolding are not part of this repository.
+- [Rat Stack's domain-organization guide](https://ratstack.sh/lore/structure-effect-by-domain): group related behavior and separate entrypoints from implementations. Each day is the topic boundary; the plain and Effect folders make the comparison navigable without introducing more packages.
 - [Cloudflare's Oxlint configuration](https://github.com/cloudflare/oxlint-config): maintained lint preset recommended by anti-slop upstream.

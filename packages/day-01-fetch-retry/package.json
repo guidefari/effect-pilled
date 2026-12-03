@@ -3,12 +3,13 @@
   "private": true,
   "type": "module",
   "exports": {
-    "./plain": "./src/plain.ts",
-    "./effect": "./src/effect.ts",
-    "./errors": "./src/errors.ts"
+    "./plain": "./src/plain/fetch-with-retry.ts",
+    "./effect": "./src/effect/fetch.ts",
+    "./effect/retry-policy": "./src/effect/retry-policy.ts",
+    "./errors": "./src/shared/errors.ts"
   },
   "scripts": {
-    "demo": "bun src/demo.ts"
+    "demo": "bun demo/main.ts"
   },
   "dependencies": {
     "effect": "4.2.0"

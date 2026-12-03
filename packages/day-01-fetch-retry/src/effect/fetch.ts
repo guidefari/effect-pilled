@@ -1,13 +1,6 @@
-import { Duration, Effect, Random, Schedule } from "effect"
+import { Effect } from "effect"
 
-import { HttpError, NetworkError } from "./errors.ts"
-
-export const retryPolicy = Schedule.exponential("250 millis").pipe(
-  Schedule.modifyDelay(({ duration }) =>
-    Effect.map(Random.next, (n) => Duration.times(duration, n)),
-  ),
-  Schedule.upTo({ times: 3 }),
-)
+import { HttpError, NetworkError } from "../shared/errors.ts"
 
 export const get = Effect.fnUntraced(function* (url: string) {
   const response = yield* Effect.tryPromise({

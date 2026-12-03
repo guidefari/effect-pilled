@@ -8,7 +8,7 @@ export default defineConfig({
   options: { typeAware: true },
   overrides: [
     {
-      files: ["packages/*/src/demo.ts"],
+      files: ["packages/*/demo/main.ts"],
       rules: { "no-console": "off" },
     },
     {

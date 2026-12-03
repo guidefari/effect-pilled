@@ -1,4 +1,4 @@
-import { HttpError, NetworkError, retryable } from "./errors.ts"
+import { HttpError, NetworkError, retryable } from "../shared/errors.ts"
 
 export async function getWithRetry(url: string): Promise<Response> {
   for (let attempt = 0; ; attempt++) {
