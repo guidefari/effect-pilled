@@ -67,9 +67,19 @@ Alternatively, compose `get(url)` with `Effect.retry({ times: 1, while: retryabl
 
 These are focused examples, not drop-in production wrappers. They omit caller cancellation, deadlines, `Retry-After`, URL validation, and discarded HTTP error-body cleanup. Rejected fetches include failures such as invalid URLs, not just network outages. Do not apply this policy blindly to writes.
 
+## Day 2: cancellation
+
+[Read the post](https://guidefari.com/effect-pilled-day-2-cancellation/) · [Browse and run the code](packages/day-02-cancellation).
+
+Start with a request that ignores cancellation, add the signal to fetch, then make the retry wait cancellable too. The Effect version interrupts the whole operation. The workspace also includes imports, concurrent work and background refresh examples.
+
+```sh
+bun run demo:day-02
+```
+
 ## Structure
 
-Bun workspaces, strict TypeScript, Oxlint with `@cloudflare/oxlint-config`, Oxfmt, and `@effect/vitest`. Effect and its testing integration are pinned together at 4.2.0. There is one workspace today; no app framework, task orchestrator, or deployment stack is needed.
+Bun workspaces, strict TypeScript, Oxlint with `@cloudflare/oxlint-config`, Oxfmt, and `@effect/vitest`. Effect and its testing integration are pinned together at 4.2.0. Each day has its own workspace.
 
 Reference decisions:
 

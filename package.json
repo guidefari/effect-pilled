@@ -12,7 +12,8 @@
     "lint": "oxlint .",
     "typecheck": "tsc --noEmit",
     "test": "bun --bun run vitest run",
-    "demo:day-01": "bun run --filter @effect-pilled/day-01-fetch-retry demo"
+    "demo:day-01": "bun run --filter @effect-pilled/day-01-fetch-retry demo",
+    "demo:day-02": "bun run --filter @effect-pilled/day-02-cancellation demo"
   },
   "devDependencies": {
     "@cloudflare/oxlint-config": "0.2.0",

@@ -1,0 +1,16 @@
+{
+  "name": "@effect-pilled/day-02-cancellation",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./plain": "./src/plain/get-with-retry.ts",
+    "./effect": "./src/effect/get-with-retry.ts",
+    "./effect/composition": "./src/effect/composition.ts"
+  },
+  "scripts": {
+    "demo": "bun demo/main.ts"
+  },
+  "dependencies": {
+    "effect": "4.2.0"
+  }
+}
