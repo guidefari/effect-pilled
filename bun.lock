@@ -27,6 +27,12 @@
         "effect": "4.2.0",
       },
     },
+    "packages/day-03-bounded-concurrency": {
+      "name": "@effect-pilled/day-03-bounded-concurrency",
+      "dependencies": {
+        "effect": "4.2.0",
+      },
+    },
   },
   "packages": {
     "@cloudflare/oxlint-config": ["@cloudflare/oxlint-config@0.2.0", "", { "dependencies": { "@nkzw/oxlint-config": "4.1.0" }, "peerDependencies": { "oxlint": "^1.94.0", "tsrs": ">=7.1.0-beta.tsrs2", "vite-plus": ">=1.7.0" }, "optionalPeers": ["oxlint", "tsrs", "vite-plus"] }, "sha512-HENc8yIzCuIPvUyQbX47UKv2kgA26iZt1XRsrlQXayJG6cWmBNlnHXfPy7oNCghqWpTBcbFRdGwsHd1Ahe3zhw=="],
@@ -34,6 +40,8 @@
     "@effect-pilled/day-01-fetch-retry": ["@effect-pilled/day-01-fetch-retry@workspace:packages/day-01-fetch-retry"],
 
     "@effect-pilled/day-02-cancellation": ["@effect-pilled/day-02-cancellation@workspace:packages/day-02-cancellation"],
+
+    "@effect-pilled/day-03-bounded-concurrency": ["@effect-pilled/day-03-bounded-concurrency@workspace:packages/day-03-bounded-concurrency"],
 
     "@effect/vitest": ["@effect/vitest@4.2.0", "", { "peerDependencies": { "effect": "^4.2.0", "vitest": ">=5.0.0 <6.0.0" } }, "sha512-Aifs7PrGY+6tSYrUjHsnWsdA/DY3RmPiwom0kIbF4U7pf3KwVPe5OllrBhUTQabdFiS4+trc76rPbPEwQBWIfA=="],
 

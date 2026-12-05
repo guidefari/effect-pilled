@@ -1,0 +1,16 @@
+{
+  "name": "@effect-pilled/day-03-bounded-concurrency",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./plain": "./src/plain/import-products.ts",
+    "./effect": "./src/effect/import-products.ts",
+    "./effect/run": "./src/effect/run.ts"
+  },
+  "scripts": {
+    "demo": "bun demo/main.ts"
+  },
+  "dependencies": {
+    "effect": "4.2.0"
+  }
+}

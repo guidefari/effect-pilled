@@ -77,6 +77,20 @@ Start with a request that ignores cancellation, add the signal to fetch, then ma
 bun run demo:day-02
 ```
 
+## Day 3: bounded concurrency
+
+Workspace: [`packages/day-03-bounded-concurrency`](packages/day-03-bounded-concurrency).
+
+```sh
+bun run demo:day-03
+```
+
+Compare a TypeScript async worker pool with bounded `Effect.forEach`. Both retain
+a slot through fetch and save and stop admission on cancellation or failure.
+The TypeScript pool waits for worker promises to settle. Effect interrupts its
+children, but `tryPromise` only aborts a wrapped promise's signal; it doesn't await
+that promise's cleanup. The demo and behaviour tests use a local HTTP server.
+
 ## Structure
 
 Bun workspaces, strict TypeScript, Oxlint with `@cloudflare/oxlint-config`, Oxfmt, and `@effect/vitest`. Effect and its testing integration are pinned together at 4.2.0. Each day has its own workspace.
