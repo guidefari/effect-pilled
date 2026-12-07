@@ -1,16 +1,25 @@
 import { expect, it } from "vitest"
 import { importProducts as typescript } from "../src/plain/import-products"
 import { runImportProducts as effect } from "../src/effect/run"
-import { httpImportOne } from "../src/shared/http-product"
+import { httpImportOne as plainHttpImportOne } from "../src/plain/http-product"
+import { httpImportOne as effectHttpImportOne } from "../src/effect/http-product"
+import type { ImportOptions } from "../src/shared/contracts"
 import { startServer } from "./support/http-server"
 
 const ids = [1, 2, 3, 4, 5, 6, 7, 8]
 
-for (const [name, run] of Object.entries({ typescript, effect })) {
+const implementations = {
+  typescript: (ids: ReadonlyArray<number>, origin: string, options: ImportOptions) =>
+    typescript(ids, plainHttpImportOne(origin), options),
+  effect: (ids: ReadonlyArray<number>, origin: string, options: ImportOptions) =>
+    effect(ids, effectHttpImportOne(origin), options),
+}
+
+for (const [name, run] of Object.entries(implementations)) {
   it(`${name}: holds the slot until the real save request finishes`, async () => {
     const server = startServer()
     const caller = new AbortController()
-    const result = run(ids, httpImportOne(server.origin), {
+    const result = run(ids, server.origin, {
       signal: caller.signal,
       concurrency: 3,
     }).then(
@@ -37,7 +46,7 @@ for (const [name, run] of Object.entries({ typescript, effect })) {
   it(`${name}: cancellation prevents waiting products from being requested`, async () => {
     const server = startServer()
     const caller = new AbortController()
-    const result = run(ids, httpImportOne(server.origin), {
+    const result = run(ids, server.origin, {
       signal: caller.signal,
       concurrency: 3,
     }).then(
@@ -60,7 +69,7 @@ for (const [name, run] of Object.entries({ typescript, effect })) {
   it(`${name}: a permanent HTTP failure stops the batch without starting later products`, async () => {
     const server = startServer()
     const caller = new AbortController()
-    const result = run(ids, httpImportOne(server.origin), {
+    const result = run(ids, server.origin, {
       signal: caller.signal,
       concurrency: 3,
     }).then(
@@ -86,7 +95,7 @@ for (const [name, run] of Object.entries({ typescript, effect })) {
     const server = startServer()
     try {
       server.releaseAll()
-      await run(ids, httpImportOne(server.origin), {
+      await run(ids, server.origin, {
         signal: new AbortController().signal,
         concurrency: 3,
       })

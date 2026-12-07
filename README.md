@@ -87,9 +87,9 @@ bun run demo:day-03
 
 Compare a TypeScript async worker pool with bounded `Effect.forEach`. Both retain
 a slot through fetch and save and stop admission on cancellation or failure.
-The TypeScript pool waits for worker promises to settle. Effect interrupts its
-children, but `tryPromise` only aborts a wrapped promise's signal; it doesn't await
-that promise's cleanup. The demo and behaviour tests use a local HTTP server.
+Both wait for active imports to stop before returning. TypeScript uses
+`Promise.allSettled`; Effect runs native Effects and waits for their cleanup.
+The demo and behaviour tests use a local HTTP server.
 
 ## Structure
 

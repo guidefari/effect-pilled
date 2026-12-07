@@ -1,6 +1,8 @@
 import { importProducts as typescript } from "../src/plain/import-products"
 import { runImportProducts as effect } from "../src/effect/run"
-import { httpImportOne } from "../src/shared/http-product"
+import { httpImportOne as plainHttpImportOne } from "../src/plain/http-product"
+import { httpImportOne as effectHttpImportOne } from "../src/effect/http-product"
+import type { ImportOptions } from "../src/shared/contracts"
 
 const ids = [1, 2, 3, 4, 5, 6, 7, 8]
 const server = Bun.serve({
@@ -15,9 +17,15 @@ const server = Bun.serve({
   },
 })
 try {
-  for (const [name, run] of Object.entries({ typescript, effect })) {
+  const implementations = {
+    typescript: (options: ImportOptions) =>
+      typescript(ids, plainHttpImportOne(server.url.origin), options),
+    effect: (options: ImportOptions) =>
+      effect(ids, effectHttpImportOne(server.url.origin), options),
+  }
+  for (const [name, run] of Object.entries(implementations)) {
     console.log(`\n${name}: 8 products, 3 slots, fetch then save`)
-    await run(ids, httpImportOne(server.url.origin), {
+    await run({
       concurrency: 3,
       signal: new AbortController().signal,
     })

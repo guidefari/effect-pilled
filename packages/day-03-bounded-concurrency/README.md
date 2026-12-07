@@ -9,10 +9,10 @@ bun run check
 
 Compare `src/plain/import-products.ts` with `src/effect/import-products.ts`.
 Both retain a slot until the whole product operation finishes. Both stop admission
-and signal active work on failure or cancellation. The TypeScript pool awaits its
-worker promises. Effect interrupts its children, but `Effect.tryPromise` only aborts
-the wrapped promise's signal. It can return before that promise finishes stopping.
-If cleanup must finish before returning, own and await that cleanup explicitly.
+and signal active work on failure or cancellation. Both wait for active imports
+to stop before returning. The TypeScript pool uses `Promise.allSettled`. The Effect
+version runs native Effects, so `forEach` cancels its running imports and waits
+for their cleanup. Its HTTP operations use Effect's HTTP client.
 
 The Effect implementation returns an `Effect`. `src/effect/run.ts` supplies the
 caller signal at the `Effect.runPromise` boundary.

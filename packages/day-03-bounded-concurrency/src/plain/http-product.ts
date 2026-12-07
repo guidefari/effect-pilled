@@ -1,5 +1,5 @@
 import { makeImportOne } from "./product"
-import type { ImportProduct } from "./contracts"
+import type { ImportProduct } from "../shared/contracts"
 
 export function httpImportOne(origin: string): ImportProduct {
   const request =

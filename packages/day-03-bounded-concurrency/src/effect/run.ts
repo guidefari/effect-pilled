@@ -1,5 +1,6 @@
 import { Effect } from "effect"
-import type { ImportOptions, ImportProduct } from "../shared/contracts"
+import type { ImportOptions } from "../shared/contracts"
+import type { ImportProduct } from "./product"
 import { importProducts } from "./import-products"
 
 export async function runImportProducts(
