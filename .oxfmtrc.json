@@ -1,5 +1,11 @@
 {
   "ignorePatterns": ["bun.lock"],
   "semi": false,
-  "singleQuote": false
+  "singleQuote": false,
+  "overrides": [
+    {
+      "files": ["packages/day-03-bounded-concurrency/src/effect/import-products.ts"],
+      "options": { "printWidth": 80 }
+    }
+  ]
 }
