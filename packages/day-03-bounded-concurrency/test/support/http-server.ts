@@ -1,5 +1,7 @@
 export function startServer() {
   const received: Array<string> = []
+  const aborted: Array<string> = []
+  const abortWatchers = new Map<string, () => void>()
   const gates = new Map<string, () => void>()
   const watchers = new Map<string, () => void>()
   let open = false
@@ -11,12 +13,17 @@ export function startServer() {
       const path = new URL(request.url).pathname
       await new Promise<void>((resolve) => {
         const release = () => {
-          request.signal.removeEventListener("abort", release)
+          request.signal.removeEventListener("abort", abort)
           gates.delete(path)
           resolve()
         }
+        const abort = () => {
+          aborted.push(path)
+          abortWatchers.get(path)?.()
+          release()
+        }
         gates.set(path, release)
-        request.signal.addEventListener("abort", release, { once: true })
+        request.signal.addEventListener("abort", abort, { once: true })
         received.push(path)
         watchers.get(path)?.()
         if (open || request.signal.aborted) {
@@ -29,6 +36,13 @@ export function startServer() {
   return {
     origin: server.url.origin,
     received,
+    aborted,
+    waitForAbort: (path: string) =>
+      aborted.includes(path)
+        ? Promise.resolve()
+        : new Promise<void>((resolve) => {
+            abortWatchers.set(path, resolve)
+          }),
     waitFor: (path: string) =>
       received.includes(path)
         ? Promise.resolve()

@@ -57,6 +57,8 @@ for (const [name, run] of Object.entries(implementations)) {
       await server.waitFor("/products/3")
       caller.abort()
       expect(await result).toBe("cancelled")
+      await Promise.all([1, 2, 3].map((id) => server.waitForAbort(`/products/${id}`)))
+      expect(server.aborted.toSorted()).toEqual(["/products/1", "/products/2", "/products/3"])
       expect(server.received.toSorted()).toEqual(["/products/1", "/products/2", "/products/3"])
     } finally {
       caller.abort()
@@ -81,6 +83,8 @@ for (const [name, run] of Object.entries(implementations)) {
       server.fail("/products/2")
       server.release("/products/2")
       expect(await result).toBe("failed")
+      await Promise.all([1, 3].map((id) => server.waitForAbort(`/products/${id}`)))
+      expect(server.aborted.toSorted()).toEqual(["/products/1", "/products/3"])
       expect(server.received).not.toContain("/products/4")
       expect(server.received).not.toContain("/catalogue/2")
     } finally {
@@ -102,6 +106,37 @@ for (const [name, run] of Object.entries(implementations)) {
       const saves = server.received.filter((path) => path.startsWith("/catalogue/"))
       expect(saves.toSorted()).toEqual(ids.map((id) => `/catalogue/${id}`))
     } finally {
+      await server.close()
+    }
+  })
+
+  it(`${name}: cancellation aborts a save request already in progress`, async () => {
+    const server = startServer()
+    const caller = new AbortController()
+    const result = run(ids, server.origin, {
+      signal: caller.signal,
+      concurrency: 3,
+    }).then(
+      () => "completed",
+      () => "cancelled",
+    )
+    try {
+      await server.waitFor("/products/3")
+      server.release("/products/1")
+      await server.waitFor("/catalogue/1")
+      caller.abort()
+      expect(await result).toBe("cancelled")
+      await Promise.all([
+        server.waitForAbort("/catalogue/1"),
+        server.waitForAbort("/products/2"),
+        server.waitForAbort("/products/3"),
+      ])
+      expect(server.received).not.toContain("/products/4")
+      expect(server.aborted.toSorted()).toEqual(["/catalogue/1", "/products/2", "/products/3"])
+    } finally {
+      caller.abort()
+      server.releaseAll()
+      await result
       await server.close()
     }
   })
