@@ -3,6 +3,7 @@
 This is a teaching monorepo, not a production HTTP client library.
 
 - Use Bun workspaces, exact dependency versions, and one `bun.lock`.
+- Normal no-emit checks use the existing pinned plain `tsrs`. The tsconfig has no Effect plugin; the existing Rust type-aware Oxlint configuration is unchanged.
 - Keep each day's examples in its own workspace.
 - Group each day's source by implementation (`src/plain`, `src/effect`), with genuinely shared definitions in `src/shared`. Keep runnable entrypoints in `demo`, cross-implementation tests in `test`, and test-only servers in `test/support`. Colocate implementation-specific tests with their owner.
 - Use `bun run check` and `bun run demo:day-01` before pushing.
